@@ -1,0 +1,130 @@
+<section class="min-h-screen bg-gradient-to-b from-pink-50 via-white to-gray-50 py-10 px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+
+    @if (singleBrand) {
+      <!-- Brand Header -->
+      <div
+        class="relative overflow-hidden  bg-white border border-gray-100 shadow-sm p-6 sm:p-8 flex items-center gap-5 sm:gap-6 mb-10"
+      >
+        <!-- soft glow -->
+        <span
+          class="pointer-events-none absolute -top-20 -right-20 h-56 w-56  bg-[#fc8ed7]/25 blur-3xl"
+        ></span>
+
+        <div class="relative z-10 flex items-center gap-5 sm:gap-6 w-full">
+          <div class="h-20 w-20 sm:h-24 sm:w-24  bg-pink-50 flex items-center justify-center border border-gray-100">
+            <img
+              [src]="singleBrand.image"
+              [alt]="singleBrand.name"
+              class="h-14 w-14 sm:h-16 sm:w-16 object-contain"
+            />
+          </div>
+
+          <div class="flex-1">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900">
+              <span class="text-[#ff0291]">{{ singleBrand.name }}</span>
+            </h1>
+            <p class="mt-2 text-sm sm:text-base text-[#626262]">
+              Browse products from this brand.
+            </p>
+
+            <div class="mt-4 h-1 w-20  bg-[#fc8ed7]/40"></div>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (!productsLoaded) {
+
+      <div class="mt-12 flex flex-col items-center justify-center text-center">
+        <div class="h-12 w-12  border-4 border-[#fc8ed7]/40 border-t-[#ff0291] animate-spin"></div>
+        <p class="mt-4 text-[#626262]">Loading products...</p>
+      </div>
+
+    }
+
+    @else if (brandProducts.length === 0) {
+
+      <div class="mt-12 text-center">
+        <p class="text-[#626262] font-semibold">No products found for this brand</p>
+      </div>
+
+    }
+
+    @else {
+
+      <!-- Products Grid -->
+      <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+
+        @for (p of brandProducts; track p._id) {
+          <div
+            class="group relative overflow-hidden  bg-white border border-gray-100
+                   shadow-sm hover:shadow-xl transition duration-500 cursor-pointer"
+            (click)="goToProductDetails(p._id)"
+          >
+            <!-- Image -->
+            <div class="relative p-5 bg-gradient-to-br from-white via-pink-50 to-gray-50">
+              <span
+                class="absolute -top-16 -right-16 h-44 w-44  bg-[#fc8ed7]/25 blur-3xl opacity-0
+                       group-hover:opacity-100 transition duration-500"
+              ></span>
+
+              <img
+                [src]="p.imageCover"
+                [alt]="p.title"
+                class="relative z-10 h-44 w-full object-contain transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            <!-- Content -->
+            <div class="px-5 pb-5 pt-4">
+              <h3 class="text-sm font-extrabold text-gray-900 line-clamp-2">
+                {{ p.title }}
+              </h3>
+
+              <div class="mt-3 flex items-center justify-between">
+                <p class="text-lg font-extrabold text-[#ff0291]">
+                  {{ p.price }} <span class="text-sm font-semibold text-[#626262]">EGP</span>
+                </p>
+
+                <span class="text-xs font-semibold text-[#626262] bg-pink-50 border border-gray-100 px-2 py-1 ">
+                  Brand
+                </span>
+              </div>
+
+              <!-- Button (hover) -->
+              <button
+                class="mt-5 w-full rounded-3xl bg-[#ff0291] text-white py-3 text-sm font-semibold shadow-md
+                       opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0
+                       hover:bg-[#fc8ed7] active:scale-95 transition-all duration-300"
+                (click)="addToCart(p._id); $event.stopPropagation()"
+              >
+                + Add to Cart
+              </button>
+            </div>
+
+            <!-- Hover ring -->
+            <span
+              class="pointer-events-none absolute inset-0  ring-1 ring-transparent
+                     group-hover:ring-[#ff0291]/30 transition duration-500"
+            ></span>
+          </div>
+        }
+
+      </div>
+
+    }
+
+    @if (productsLoaded && total > pageSize) {
+      <div class="flex justify-center mt-12">
+        <pagination-controls
+          [responsive]="true"
+          [maxSize]="0"
+          [autoHide]="true"
+          (pageChange)="getBrandProducts($event)">
+        </pagination-controls>
+      </div>
+    }
+
+  </div>
+</section>

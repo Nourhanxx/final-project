@@ -1,0 +1,54 @@
+<section class="produts bg-gradient-to-b from-pink-50 via-white to-gray-50 py-10 px-4 sm:px-6">
+  <!-- Header + Search -->
+  <div class="container mx-auto mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+
+    <div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900">
+        <span class="text-[#ff0291]">Our Products</span>
+      </h2>
+      <p class="mt-2 text-sm sm:text-base text-[#626262]">
+        Search and browse our latest products.
+      </p>
+    </div>
+
+    <div class="w-full sm:w-[420px]">
+      <label for="default-search" class="sr-only">Search</label>
+
+      <div class="relative">
+        <div class="absolute inset-y-0 start-0 flex items-center ps-4 pointer-events-none">
+          <svg class="w-5 h-5 text-[#ff0291]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+            fill="none" viewBox="0 0 20 20">
+            <path stroke="#ff0291" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+          </svg>
+        </div>
+
+        <input [(ngModel)]="text" type="search" id="default-search"
+          class="block w-full rounded-2xl border border-gray-200 bg-white ps-12 pe-28 py-4 text-sm text-[#626262]
+                 shadow-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#fc8ed7]/40 focus:border-[#ff0291]"
+          placeholder="Search Products" required />
+
+        <button type="submit"
+          class="absolute end-2.5 top-1/2 -translate-y-1/2 rounded-xl bg-[#ff0291]
+                 px-5 py-2.5 text-sm font-semibold text-white shadow-md
+                 hover:bg-[#fc8ed7] active:scale-95 transition">
+          Search
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="container mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6">
+      @for (product of productList | paginate: { id: 'foo',itemsPerPage: pageSize,currentPage: p,totalItems: total } | search: text ; track $index) {
+        <app-card [product]="product"></app-card>
+      }
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex justify-center mt-10">
+      <pagination-controls class="my-pagination" id="foo"(pageChange)="getAllProductsData($event)"></pagination-controls>
+    </div>
+  </div>
+</section>

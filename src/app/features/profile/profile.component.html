@@ -1,0 +1,88 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-b from-pink-50 via-white to-gray-50 px-4">
+
+  <div class="w-full max-w-md p-8 bg-white rounded-3xl shadow-xl border border-gray-100 relative overflow-hidden">
+
+    <!-- soft glow -->
+    <span class="absolute -top-20 -right-20 w-56 h-56 bg-[#fc8ed7]/20 rounded-full blur-3xl"></span>
+
+    <!-- Header -->
+    <h2 class="text-3xl font-extrabold text-center mb-8 text-[#ff0291] tracking-tight relative z-10">
+      User Profile
+    </h2>
+
+    <form [formGroup]="userForm" (ngSubmit)="submitForm()" class="space-y-6 relative z-10">
+
+      <!-- Name -->
+      <div>
+        <label class="block text-[#626262] font-semibold mb-2">Name</label>
+        <div class="relative">
+          <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-[#fc8ed7]"></i>
+          <input
+            type="text"
+            formControlName="name"
+            placeholder="Enter your name"
+            class="w-full pl-10 pr-3 py-3 border border-gray-200 rounded-2xl shadow-sm
+                   focus:border-[#ff0291] focus:ring-2 focus:ring-[#fc8ed7]/40
+                   transition outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label class="block text-[#626262] font-semibold mb-2">Email</label>
+        <div class="relative">
+          <i class="fa-solid fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-[#fc8ed7]"></i>
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+            class="w-full pl-10 pr-3 py-3 border border-gray-200 rounded-2xl shadow-sm
+                   focus:border-[#ff0291] focus:ring-2 focus:ring-[#fc8ed7]/40
+                   transition outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div>
+        <label class="block text-[#626262] font-semibold mb-2">Phone</label>
+        <div class="relative">
+          <i class="fa-solid fa-phone absolute left-3 top-1/2 -translate-y-1/2 text-[#fc8ed7]"></i>
+          <input
+            type="text"
+            formControlName="phone"
+            placeholder="Enter your phone number"
+            class="w-full pl-10 pr-3 py-3 border border-gray-200 rounded-2xl shadow-sm
+                   focus:border-[#ff0291] focus:ring-2 focus:ring-[#fc8ed7]/40
+                   transition outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex flex-col items-center space-y-4 w-full pt-2">
+
+        <button
+          type="submit"
+          class="w-full bg-[#ff0291] text-white py-3 px-4 rounded-2xl font-semibold shadow-md
+                 hover:bg-[#fc8ed7] transition-transform transform hover:scale-[1.02]
+                 focus:ring-2 focus:ring-offset-2 focus:ring-[#ff0291]"
+        >
+          Save Changes
+        </button>
+
+        <a
+          routerLink="/reset"
+          class="text-sm font-semibold text-[#ff0291] hover:text-[#fc8ed7]
+                 transition-colors duration-200"
+        >
+          Change Password
+        </a>
+
+      </div>
+
+    </form>
+  </div>
+
+</div>

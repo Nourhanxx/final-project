@@ -1,0 +1,88 @@
+<section class="py-12 md:py-20 bg-gradient-to-b from-pink-50 via-white to-gray-50 px-4 sm:px-6">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Heading -->
+    <div class="text-center mb-10 md:mb-12">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 leading-snug tracking-tight">
+        Checkout <span class="text-[#ff0291]">Details</span>
+      </h2>
+      <p class="mt-3 text-[#626262] text-base md:text-lg">
+        Complete your order securely
+      </p>
+      <div class="mx-auto mt-5 h-1 w-24 rounded-full bg-[#fc8ed7]/40"></div>
+    </div>
+
+    <!-- Form Card -->
+    <form
+      [formGroup]="checkOutForm"
+      class="relative bg-white rounded-3xl shadow-xl border border-gray-100 p-6 md:p-8 space-y-6 overflow-hidden"
+    >
+      <!-- soft glow -->
+      <span class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#fc8ed7]/25 blur-3xl"></span>
+
+      <div class="relative z-10 space-y-6">
+        <app-input
+          [element]="'text'"
+          [control]="checkOutForm.get('shippingAddress')?.get('details')"
+          [idInput]="'details'"
+          [labelInput]="'Address Details'">
+        </app-input>
+
+        <app-input
+          [control]="checkOutForm.get('shippingAddress')?.get('phone')"
+          [typeInput]="'tel'"
+          [idInput]="'phone'"
+          [labelInput]="'Phone Number'">
+          Phone number must start with 010, 011, 012, or 015 and be followed by 8 digits.
+        </app-input>
+
+        <app-input
+          [control]="checkOutForm.get('shippingAddress')?.get('city')"
+          [idInput]="'city'"
+          [labelInput]="'City'"
+          [typeInput]="'text'">
+        </app-input>
+
+        <!-- Payment -->
+        <div>
+          <h3 class="text-lg md:text-xl font-extrabold text-gray-900 mb-4">
+            Select Payment Method
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button
+              type="button"
+              (click)="submitVisa()"
+              class="group cursor-pointer flex items-center justify-center gap-3 py-3.5 px-5 rounded-2xl
+                     border border-gray-200 bg-white shadow-sm transition duration-300
+                     hover:border-[#ff0291]/40 hover:bg-[#fc8ed7]/15 hover:shadow-md"
+            >
+              <span class="h-10 w-10 rounded-2xl bg-[#fc8ed7]/20 flex items-center justify-center border border-[#ff0291]/10">
+                <i class="fa-brands fa-cc-visa text-[#ff0291] text-2xl"></i>
+              </span>
+              <span class="text-sm sm:text-base font-semibold text-[#626262] group-hover:text-gray-900">
+                Visa
+              </span>
+            </button>
+
+            <button
+              type="button"
+              (click)="submitCash()"
+              class="group cursor-pointer flex items-center justify-center gap-3 py-3.5 px-5 rounded-2xl
+                     border border-gray-200 bg-white shadow-sm transition duration-300
+                     hover:border-[#ff0291]/40 hover:bg-[#fc8ed7]/15 hover:shadow-md"
+            >
+              <span class="h-10 w-10 rounded-2xl bg-[#fc8ed7]/20 flex items-center justify-center border border-[#ff0291]/10">
+                <i class="fa-solid fa-money-bill-wave text-[#ff0291] text-xl"></i>
+              </span>
+              <span class="text-sm sm:text-base font-semibold text-[#626262] group-hover:text-gray-900">
+                Cash
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+  </div>
+</section>

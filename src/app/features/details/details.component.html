@@ -1,0 +1,105 @@
+<section class="min-h-screen bg-gradient-to-b from-pink-50 via-white to-gray-50 flex items-center justify-center py-12 px-4 sm:px-6">
+  <div class="w-full max-w-6xl bg-white rounded-3xl shadow-xl border border-gray-100 grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+
+    <!-- LEFT: Product Image -->
+    <div class="relative flex flex-col items-center justify-center p-8 bg-gradient-to-br from-white via-pink-50 to-gray-50">
+      <!-- soft glow -->
+      <span class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#fc8ed7]/25 blur-3xl"></span>
+
+      <img
+        [src]="productDetails.imageCover"
+        [alt]="productDetails.title"
+        class="relative z-10 w-[85%] max-h-[420px] object-contain drop-shadow-sm transition-transform duration-500 hover:scale-[1.02]"
+      >
+
+      <!-- Thumbnails -->
+      <div class="relative z-10 flex mt-8 flex-wrap gap-3 justify-center">
+        @for (img of productDetails.images; track $index) {
+          <button
+            type="button"
+            (click)="swapWithCover(img)"
+            class="rounded-2xl border border-gray-100 bg-white p-1 shadow-sm transition
+                   hover:shadow-md hover:-translate-y-0.5"
+          >
+            <img
+              [src]="img"
+              [alt]="productDetails.title"
+              class="w-20 h-20 rounded-xl object-cover"
+              [class.ring-2]="img === selectedImage"
+              [class.ring-[#ff0291]]="img === selectedImage"
+              [class.border-[#ff0291]]="img === selectedImage"
+            >
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- RIGHT: Product Info -->
+    <div class="flex flex-col justify-center p-8 sm:p-10 space-y-6">
+
+      <!-- Category -->
+      <span class="inline-flex w-fit items-center gap-2 rounded-full bg-[#fc8ed7]/20 border border-[#ff0291]/15 px-4 py-1.5 text-xs font-semibold text-[#626262]">
+        <i class="fa-solid fa-tag text-[#ff0291]/80"></i>
+        {{productDetails.category.name}}
+      </span>
+
+      <!-- Title -->
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900">
+        {{productDetails.title}}
+      </h2>
+
+      <!-- Rating -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1 text-[#ff0291]">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+        </div>
+        <span class="text-sm font-semibold text-[#626262]">
+          {{productDetails.ratingsAverage}}
+        </span>
+      </div>
+
+      <!-- Description -->
+      <p class="text-[#626262] leading-relaxed text-base">
+        {{productDetails.description}}
+      </p>
+
+      <!-- Price -->
+      <div class="flex items-end gap-2">
+        <span class="text-3xl font-extrabold text-[#ff0291]">
+          {{productDetails.price | currency:'GBP'}}
+        </span>
+        <span class="text-sm font-semibold text-[#626262] pb-1">incl. VAT</span>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button
+          (click)="addToCart(productDetails._id)"
+          class="w-full sm:w-auto bg-[#ff0291] hover:bg-[#fc8ed7] text-white px-7 py-3 rounded-2xl shadow-md font-semibold transition active:scale-95 cursor-pointer"
+        >
+          <i class="fa-solid fa-cart-shopping mr-2"></i>
+          Add to Cart
+        </button>
+
+        <button
+          type="button"
+          class="w-full sm:w-auto bg-white border border-[#ff0291]/25 text-[#626262] px-7 py-3 rounded-2xl shadow-sm font-semibold transition
+                 hover:bg-pink-50 active:scale-95 cursor-pointer"
+        >
+          <i class="fa-regular fa-heart mr-2 text-[#ff0291]"></i>
+          Wishlist
+        </button>
+      </div>
+
+      <!-- Small note -->
+      <p class="text-xs text-[#626262]/80 pt-2">
+        Free returns within 14 days • Secure checkout
+      </p>
+    </div>
+
+  </div>
+</section>

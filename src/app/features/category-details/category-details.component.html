@@ -1,0 +1,82 @@
+<section class="min-h-screen bg-gradient-to-b from-pink-50 via-white to-gray-50 py-10 px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto">
+
+    @if (!productsLoaded) {
+      <div class="mt-12 flex flex-col items-center justify-center text-center">
+        <div class="h-12 w-12 border-4 border-[#fc8ed7]/40 border-t-[#ff0291] animate-spin"></div>
+        <p class="mt-4 text-[#626262]">Loading products...</p>
+      </div>
+    }
+    @else if (products.length === 0) {
+      <div class="mt-12 text-center">
+        <p class="text-[#626262] font-semibold">
+          No products found in this category
+        </p>
+      </div>
+    }
+    @else {
+      <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        @for (product of products; track product._id) {
+          <div
+            class="group relative overflow-hidden  bg-white border border-gray-100
+                   shadow-sm hover:shadow-xl transition duration-500 cursor-pointer"
+            (click)="goToProductDetails(product._id)"
+          >
+            <!-- Image -->
+            <div class="relative p-5 bg-gradient-to-br from-white via-pink-50 to-gray-50">
+              <span
+                class="absolute -top-16 -right-16 h-44 w-44  bg-[#fc8ed7]/25 blur-3xl opacity-0
+                       group-hover:opacity-100 transition duration-500"
+              ></span>
+
+              <img
+                [src]="product.imageCover"
+                [alt]="product.title"
+                class="relative z-10 h-44 w-full object-contain transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            <!-- Content -->
+            <div class="px-5 pb-5 pt-4">
+              <h3 class="text-sm font-extrabold text-gray-900 line-clamp-2">
+                {{ product.title }}
+              </h3>
+
+              <p class="mt-3 text-lg font-extrabold text-[#ff0291]">
+                {{ product.price }} <span class="text-sm font-semibold text-[#626262]">EGP</span>
+              </p>
+
+              <!-- Button (hover) -->
+              <button
+                class="mt-5 w-full rounded-3xl bg-[#ff0291] text-white py-3 text-sm font-semibold shadow-md
+                       opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0
+                       hover:bg-[#fc8ed7] active:scale-95 transition-all duration-300"
+                (click)="addToCart(product._id, $event)"
+              >
+                + Add to Cart
+              </button>
+            </div>
+
+            <!-- Hover ring -->
+            <span
+              class="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-transparent
+                     group-hover:ring-[#ff0291]/30 transition duration-500"
+            ></span>
+          </div>
+        }
+      </div>
+    }
+
+    @if (productsLoaded && total > pageSize) {
+      <div class="flex justify-center mt-12">
+        <pagination-controls
+          [responsive]="true"
+          [maxSize]="0"
+          [autoHide]="true"
+          (pageChange)="getCategoryProducts($event)">
+        </pagination-controls>
+      </div>
+    }
+
+  </div>
+</section>

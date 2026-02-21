@@ -1,0 +1,95 @@
+<section class="min-h-screen bg-gradient-to-b from-pink-50 via-white to-gray-50 py-10 px-4 sm:px-6">
+  <!-- Header + Search -->
+  <div class="container mx-auto mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+
+    <div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+        <span class="text-[#ff0291]">Brands</span>
+      </h2>
+      <p class="mt-2 text-sm sm:text-base text-[#626262]">
+        Discover your favorite brands and explore their collections.
+      </p>
+    </div>
+
+    <div class="w-full sm:w-[420px]">
+      <label for="default-search" class="sr-only">Search</label>
+
+      <div class="relative">
+        <div class="absolute inset-y-0 start-0 flex items-center ps-4 pointer-events-none">
+          <svg class="w-5 h-5 text-[#ff0291]" xmlns="http://www.w3.org/2000/svg"
+            fill="none" viewBox="0 0 20 20">
+            <path stroke="#ff0291" stroke-width="2"
+              d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+          </svg>
+        </div>
+
+        <input [(ngModel)]="text" type="search"
+          class="block w-full rounded-2xl border border-gray-200 bg-white ps-12 pe-28 py-4 text-sm text-[#626262]
+                 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#fc8ed7]/40 focus:border-[#ff0291]"
+          placeholder="Search Brands" required />
+
+        <button type="submit"
+          class="absolute end-2.5 top-1/2 -translate-y-1/2 rounded-xl bg-[#ff0291]
+                 px-5 py-2.5 text-sm font-semibold text-white
+                 shadow-md hover:bg-[#fc8ed7] transition">
+          Search
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div class="container mx-auto">
+    <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+
+      @for (brand of brandsList | paginate: { id: 'foo',itemsPerPage: pageSize,currentPage: p,totalItems: total } | search:text; track brand._id) {
+
+        <div (click)="goToBrand(brand._id)"
+          class="group relative overflow-hidden rounded-3xl bg-white border border-gray-100
+                 shadow-sm hover:shadow-xl transition duration-500 cursor-pointer">
+
+          <!-- Image -->
+          <div class="relative flex justify-center items-center h-52 p-7
+                      bg-gradient-to-br from-white via-pink-50 to-gray-50">
+
+            <!-- glow -->
+            <span class="absolute -top-20 -right-20 h-56 w-56 rounded-full
+                         bg-[#fc8ed7]/20 blur-3xl opacity-0
+                         group-hover:opacity-100 transition duration-500"></span>
+
+            <img [src]="brand.image"
+                 [alt]="brand.name"
+                 class="relative z-10 max-h-32 object-contain
+                        transition-transform duration-500 group-hover:scale-110"/>
+          </div>
+
+          <!-- Name -->
+          <div class="px-6 py-6 text-center">
+            <h2 class="text-lg font-extrabold text-[#626262]
+                       transition-colors duration-300 group-hover:text-[#ff0291]">
+              {{ brand.name }}
+            </h2>
+
+            <!-- accent line -->
+            <div class="mx-auto mt-4 h-1 w-14 rounded-full
+                        bg-[#fc8ed7]/30 group-hover:bg-[#ff0291]/40 transition"></div>
+          </div>
+
+          <!-- hover border -->
+          <span class="pointer-events-none absolute inset-0 rounded-3xl
+                       ring-1 ring-transparent
+                       group-hover:ring-[#ff0291]/30 transition duration-500"></span>
+        </div>
+
+      }
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex justify-center mt-12">
+      <pagination-controls class="my-pagination" id="foo"
+        (pageChange)="getAllBrands($event)">
+      </pagination-controls>
+    </div>
+  </div>
+</section>

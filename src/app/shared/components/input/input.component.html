@@ -1,0 +1,96 @@
+<div class="relative pb-3">
+    @if (element === 'input') {
+      <input
+        [class]="{
+          'border-[#ff0291] ring-2 ring-[#fc8ed7]/40': control?.invalid && control?.touched,
+          'border-[#fc8ed7] ring-2 ring-[#fc8ed7]/25': control?.valid && control?.touched
+        }"
+        [formControl]="control"
+        [type]="typeInput || (flag ? 'password' : 'text')"
+        [id]="idInput"
+        class="peer w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-[#626262]
+               shadow-sm outline-none transition
+               focus:border-[#ff0291] focus:ring-2 focus:ring-[#fc8ed7]/40
+               placeholder-transparent"
+        placeholder=" "
+      />
+    } @else if (element === 'text') {
+      <textarea
+        [class]="{
+          'border-[#ff0291] ring-2 ring-[#fc8ed7]/40': control?.invalid && control?.touched,
+          'border-[#fc8ed7] ring-2 ring-[#fc8ed7]/25': control?.valid && control?.touched
+        }"
+        [formControl]="control"
+        [id]="idInput"
+        class="peer w-full min-h-[120px] resize-none rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-[#626262]
+               shadow-sm outline-none transition
+               focus:border-[#ff0291] focus:ring-2 focus:ring-[#fc8ed7]/40
+               placeholder-transparent"
+        placeholder=" "
+      ></textarea>
+    }
+  
+    <label
+      [class]="{
+        'text-[#ff0291]': control?.invalid && control?.touched,
+        'text-[#626262]': !(control?.invalid && control?.touched),
+        'text-[#fc8ed7]': control?.valid && control?.touched
+      }"
+      [for]="idInput"
+      class="pointer-events-none absolute left-4 top-3 text-sm font-semibold transition-all
+             peer-placeholder-shown:top-3 peer-placeholder-shown:text-sm peer-placeholder-shown:text-[#626262]/70
+             peer-focus:-top-2 peer-focus:left-3 peer-focus:text-xs peer-focus:text-[#ff0291]
+             peer-focus:bg-white peer-focus:px-2
+             peer-[:not(:placeholder-shown)]:-top-2 peer-[:not(:placeholder-shown)]:left-3
+             peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-white peer-[:not(:placeholder-shown)]:px-2"
+    >
+      {{labelInput}}
+    </label>
+  
+    @if (idInput == 'password' || idInput == 'rePassword' || idInput == 'currentPassword') {
+      <button
+        type="button"
+        class="absolute top-1/2 end-3 -translate-y-1/2 h-10 w-10 rounded-xl border border-gray-200 bg-white
+               shadow-sm hover:bg-pink-50 transition cursor-pointer"
+        (click)="flag = !flag"
+        aria-label="Toggle password visibility"
+      >
+        <i class="fas text-[#ff0291]" [ngClass]="flag ? 'fa-eye' : 'fa-eye-slash'"></i>
+      </button>
+    }
+  </div>
+  
+  @if (control?.errors && control?.touched) {
+    <div class="mt-2 rounded-2xl border border-[#ff0291]/20 bg-[#fc8ed7]/15 p-4 text-sm text-[#626262] shadow-sm">
+      <div class="flex items-start gap-3">
+        <div class="h-9 w-9 rounded-xl bg-white border border-[#ff0291]/15 flex items-center justify-center">
+          <i class="fa-solid fa-circle-exclamation text-[#ff0291]"></i>
+        </div>
+  
+        <div class="flex-1">
+          <p class="font-extrabold text-gray-900 mb-1">Please fix the following:</p>
+  
+          <ul class="list-disc list-inside space-y-1">
+            @if (control?.getError('required')) {
+              <li>Input is required.</li>
+            }
+            @if (control?.getError('minlength')) {
+              <li>Input should be more than or equal 4 characters.</li>
+            }
+            @if (control?.getError('maxlength')) {
+              <li>Input should be less than or equal 20 characters.</li>
+            }
+            @if (control?.getError('email')) {
+              <li>Please enter a valid email address.</li>
+            }
+            @if (control?.getError('pattern')) {
+              <li><ng-content #name></ng-content></li>
+            }
+            @if (control?.getError('mismatch')) {
+              <li>Password confirmation is incorrect.</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  }

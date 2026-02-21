@@ -1,0 +1,124 @@
+<section class="container mx-auto p-6 space-y-10 bg-gradient-to-b from-pink-50 via-white to-gray-50">
+  @for (order of ordersList; track order._id) {
+
+    <div
+      class="relative overflow-hidden rounded-3xl bg-white border border-gray-100 shadow-sm hover:shadow-xl transition duration-500 p-6 sm:p-8"
+    >
+      <!-- soft glow -->
+      <span
+        class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#fc8ed7]/25 blur-3xl"
+      ></span>
+
+      <!-- Header -->
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-gray-100 pb-5">
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-gray-900 flex items-center gap-2">
+          <i class="fa-solid fa-receipt text-[#ff0291]"></i>
+          Order <span class="text-[#ff0291]">#{{order.id}}</span>
+        </h2>
+
+        <div class="flex flex-wrap gap-2">
+          <span
+            class="px-4 py-1.5 text-xs font-semibold rounded-full border shadow-sm inline-flex items-center"
+            [ngClass]="order.isPaid ? 'bg-[#fc8ed7]/20 text-[#626262] border-[#ff0291]/20' : 'bg-gray-100 text-[#626262] border-gray-200'">
+            <i class="fa-solid mr-2"
+               [ngClass]="order.isPaid ? 'fa-circle-check text-[#ff0291]' : 'fa-circle-xmark text-[#626262]'"></i>
+            {{ order.isPaid ? 'Paid' : 'Unpaid' }}
+          </span>
+
+          <span
+            class="px-4 py-1.5 text-xs font-semibold rounded-full border shadow-sm inline-flex items-center"
+            [ngClass]="order.isDelivered ? 'bg-[#fc8ed7]/20 text-[#626262] border-[#ff0291]/20' : 'bg-gray-100 text-[#626262] border-gray-200'">
+            <i class="fa-solid mr-2"
+               [ngClass]="order.isDelivered ? 'fa-truck-fast text-[#ff0291]' : 'fa-hourglass-half text-[#626262]'"></i>
+            {{ order.isDelivered ? 'Delivered' : 'Pending' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Shipping Address -->
+      <div class="relative z-10 mt-6">
+        <h3 class="text-lg font-extrabold text-gray-900 mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-map-location-dot text-[#ff0291]"></i> Shipping Address
+        </h3>
+
+        <div class="rounded-2xl border border-gray-100 bg-gradient-to-br from-white via-pink-50 to-gray-50 p-5 text-sm text-[#626262] space-y-2">
+          <p class="flex items-start gap-2">
+            <i class="fa-solid fa-house text-[#fc8ed7] mt-0.5"></i>
+            <span><span class="font-semibold text-gray-900">Details:</span> {{order.shippingAddress.details}}</span>
+          </p>
+
+          <p class="flex items-start gap-2">
+            <i class="fa-solid fa-phone text-[#fc8ed7] mt-0.5"></i>
+            <span><span class="font-semibold text-gray-900">Phone:</span> {{order.shippingAddress.phone}}</span>
+          </p>
+
+          <p class="flex items-start gap-2">
+            <i class="fa-solid fa-city text-[#fc8ed7] mt-0.5"></i>
+            <span><span class="font-semibold text-gray-900">City:</span> {{order.shippingAddress.city}}</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Total Price -->
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-gray-100 pt-6 mt-6">
+        <h3 class="text-lg font-extrabold text-gray-900 flex items-center gap-2">
+          <i class="fa-solid fa-wallet text-[#ff0291]"></i>
+          Total Price
+        </h3>
+
+        <span class="inline-flex items-center justify-center px-6 py-2 rounded-full bg-[#ff0291] text-white text-lg font-extrabold shadow-md">
+          {{order.totalOrderPrice | currency:'GBP'}}
+        </span>
+      </div>
+
+      <!-- Cart Items -->
+      <div class="relative z-10 mt-8">
+        <h3 class="text-lg font-extrabold text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-[#ff0291]"></i> Cart Items
+        </h3>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          @for (item of order.cartItems; track item._id) {
+            <div
+              class="group flex items-start gap-4 rounded-3xl bg-white border border-gray-100 p-4 sm:p-5 shadow-sm hover:shadow-lg transition duration-500"
+            >
+              <!-- Product Image -->
+              <div class="h-20 w-20 rounded-2xl bg-gradient-to-br from-white via-pink-50 to-gray-50 border border-gray-100 flex items-center justify-center overflow-hidden">
+                <img
+                  [src]="item.product.imageCover"
+                  [alt]="item.product.title"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+
+              <!-- Product Info -->
+              <div class="flex-1 min-w-0">
+                <h4 class="font-extrabold text-gray-900 text-base line-clamp-1">
+                  {{item.product.title}}
+                </h4>
+
+                <p class="text-sm text-[#626262] italic mt-0.5">
+                  <i class="fa-solid fa-tag text-[#fc8ed7] mr-1"></i>
+                  {{item.product.brand.name}}
+                </p>
+
+                <div class="flex items-center justify-between mt-4">
+                  <span class="text-[#ff0291] font-extrabold text-lg">
+                    {{item.price | currency:'GBP'}}
+                  </span>
+
+                  <span class="text-[#626262] text-xs font-semibold bg-[#fc8ed7]/20 border border-[#ff0291]/15 px-3 py-1.5 rounded-full inline-flex items-center gap-2">
+                    <i class="fa-solid fa-hashtag text-[#ff0291]/70"></i>
+                    Qty: {{item.count}}
+                  </span>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+
+  }
+</section>
